@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista 00-99</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a90e2">
+    <style>
+    /* Estilos para el modal de la imagen */
+    #modalTransfer {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0; top: 0;
+        width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.7);
+        justify-content: center;
+        align-items: center;
+    }
+    #modalTransfer img {
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 10px;
+        box-shadow: 0 0 20px #000;
+        background: #fff;
+        padding: 10px;
+    }
+    #modalTransfer .close-modal {
+        position: absolute;
+        top: 30px;
+        right: 40px;
+        font-size: 2.5rem;
+        color: #fff;
+        cursor: pointer;
+        font-weight: bold;
+        z-index: 10000;
+    }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="left-panel">
+            <header>
+                <h1>Lista 00-99</h1>
+                <div class="mode-selector">
+                    <button id="ownerBtn" class="mode-btn active">Modo Dueño</button>
+                    <button id="guestBtn" class="mode-btn">Modo Invitado</button>
+                </div>
+                <div class="share-section">
+                    <!-- botón para ver datos de transferencia -->
+                    <button id="showTransferDataBtn" class="transfer-data-btn">📄 VER DATOS DE TRANSFERENCIA</button>
+                </div>
+            </header>
+
+            <div class="table-container" id="listContainer" style="display: none;">
+                <!-- La tabla se generará dinámicamente -->
+            </div>
+            
+            <!-- Pantalla inicial con foto 1 -->
+            <div id="initialScreen" class="initial-screen">
+                <div class="initial-content">
+                    <img src="POSTER.jpg" alt="Foto inicial">
+                    <button id="wantTicketBtn" class="want-ticket-btn">🎫 COMPRAR BOLETO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para mostrar la foto de transferencia -->
+        <div id="modalTransfer" role="dialog" aria-modal="true" aria-label="Datos de transferencia">
+            <span class="close-modal" id="closeModalTransfer" title="Cerrar">&times;</span>
+            <img src="TARJETA.jpg" alt="Datos de transferencia">
+        </div>
+
+        <!-- Modal para editar item -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Editar Item <span id="modalNumber"></span></h2>
+                <div class="form-group">
+                    <label for="editNombre">Nombre del Participante:</label>
+                    <input type="text" id="editNombre" placeholder="Ingrese el nombre">
+                </div>
+                <div class="form-group">
+                    <label for="pagadoCheckbox">
+                        <input type="checkbox" id="pagadoCheckbox"> Pagado
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button id="saveBtn" class="btn btn-primary">Guardar</button>
+                    <button id="cancelBtn" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        // Comportamiento del modal local (cierre e apertura simple)
+        document.addEventListener('DOMContentLoaded', function() {
+            var btn = document.getElementById('showTransferDataBtn');
+            var modal = document.getElementById('modalTransfer');
+            var close = document.getElementById('closeModalTransfer');
+            if(btn && modal && close) {
+                // apertura: la lógica principal también la maneja app.js (saveTransfer),
+                // pero mantenemos este handler como respaldo para mostrar modal.
+                btn.addEventListener('click', function() {
+                    modal.style.display = 'flex';
+                });
+                close.addEventListener('click', function() {
+                    modal.style.display = 'none';
+                });
+                modal.addEventListener('click', function(e) {
+                    if(e.target === modal) modal.style.display = 'none';
+                });
+            }
+        });
+        </script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').then(()=>console.log('SW registrado')).catch(e=>console.warn('SW fallo',e));
+    });
+  }
+</script>
+<script src="app.js"></script>
+</body>
+</html>
+
